@@ -1,0 +1,11 @@
+.git
+.gitignore
+vendor
+var/cache
+var/log
+node_modules
+.env.local
+docker
+!docker/php.ini
+!docker/entrypoint.sh
+!docker/nginx.conf
