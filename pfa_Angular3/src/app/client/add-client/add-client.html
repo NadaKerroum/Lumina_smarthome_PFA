@@ -1,0 +1,68 @@
+<div class="auth-wrapper">
+  <div class="auth-content">
+    <div class="card">
+      <div class="card-body text-center">
+        <h3 class="mb-4">{{ 'ADD_CLIENT.TITLE' | translate }}</h3>
+        <form #f="ngForm" (ngSubmit)="onSubmit(f)">
+          <div class="input-group mb-3">
+            <input type="text" class="form-control" [placeholder]="'ADD_CLIENT.NOM' | translate"
+              name="nom" [(ngModel)]="client.nom" #nomCtrl="ngModel" required />
+            <div class="text-danger" *ngIf="nomCtrl.invalid && (nomCtrl.dirty || nomCtrl.touched)">
+              {{ 'ADD_CLIENT.NOM_REQUIRED' | translate }}
+            </div>
+          </div>
+          <div class="input-group mb-3">
+            <input type="text" class="form-control" [placeholder]="'ADD_CLIENT.PRENOM' | translate"
+              name="prenom" [(ngModel)]="client.prenom" #prenomCtrl="ngModel" required />
+            <div class="text-danger" *ngIf="prenomCtrl.invalid && (prenomCtrl.dirty || prenomCtrl.touched)">
+              {{ 'ADD_CLIENT.PRENOM_REQUIRED' | translate }}
+            </div>
+          </div>
+          <div class="input-group mb-3">
+            <input type="email" class="form-control" [placeholder]="'ADD_CLIENT.EMAIL' | translate"
+              name="email" [(ngModel)]="client.email" #emailCtrl="ngModel" required email />
+            <div class="text-danger" *ngIf="emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched)">
+              <div *ngIf="emailCtrl.errors?.required">{{ 'ADD_CLIENT.EMAIL_REQUIRED' | translate }}</div>
+              <div *ngIf="emailCtrl.errors?.email">{{ 'ADD_CLIENT.EMAIL_INVALID' | translate }}</div>
+            </div>
+          </div>
+          <div class="input-group mb-3">
+            <input type="password" class="form-control" [placeholder]="'ADD_CLIENT.PASSWORD' | translate"
+              name="password" [(ngModel)]="client.password" #passwordCtrl="ngModel" required minlength="8" />
+            <div class="text-danger" *ngIf="passwordCtrl.invalid && (passwordCtrl.dirty || passwordCtrl.touched)">
+              <div *ngIf="passwordCtrl.errors?.required">{{ 'ADD_CLIENT.PASSWORD_REQUIRED' | translate }}</div>
+              <div *ngIf="passwordCtrl.errors?.minlength">{{ 'ADD_CLIENT.PASSWORD_MINLENGTH' | translate }}</div>
+            </div>
+          </div>
+          <div class="input-group mb-3">
+            <input type="text" class="form-control" [placeholder]="'ADD_CLIENT.TELEPHONE' | translate"
+              name="telephone" [(ngModel)]="client.telephone" #telCtrl="ngModel" required pattern="[0-9]{10}" />
+            <div class="text-danger" *ngIf="telCtrl.invalid && (telCtrl.dirty || telCtrl.touched)">
+              <div *ngIf="telCtrl.errors?.required">{{ 'ADD_CLIENT.TELEPHONE_REQUIRED' | translate }}</div>
+              <div *ngIf="telCtrl.errors?.pattern">{{ 'ADD_CLIENT.TELEPHONE_PATTERN' | translate }}</div>
+            </div>
+          </div>
+          <div class="input-group mb-3">
+            <input type="text" class="form-control" [placeholder]="'ADD_CLIENT.CIN' | translate"
+              name="cin" [(ngModel)]="client.cin" #cinCtrl="ngModel" required />
+            <div class="text-danger" *ngIf="cinCtrl.invalid && (cinCtrl.dirty || cinCtrl.touched)">
+              {{ 'ADD_CLIENT.CIN_REQUIRED' | translate }}
+            </div>
+          </div>
+          <div class="input-group mb-4">
+            <input type="file" class="form-control" accept="image/*" (change)="onFileSelected($event)" />
+          </div>
+          <button type="submit" class="btn btn-primary w-100" [disabled]="f.invalid">
+            {{ 'ADD_CLIENT.SUBMIT' | translate }}
+          </button>
+
+        </form>
+
+        <p class="mt-3 text-muted">
+          <a routerLink="/clients">{{ 'ADD_CLIENT.BACK' | translate }}</a>
+        </p>
+
+      </div>
+    </div>
+  </div>
+</div>

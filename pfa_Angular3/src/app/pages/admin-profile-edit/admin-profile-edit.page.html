@@ -1,0 +1,41 @@
+<div class="container mt-3">
+  <h4>{{ 'adminProfile.editTitle' | translate }}</h4>
+
+  <div *ngIf="loading$ | async" class="alert alert-info mt-3">
+    {{ 'adminProfile.saving' | translate }}
+  </div>
+
+  <div *ngIf="(error$ | async) as err" class="alert alert-danger mt-3">
+    {{ err }}
+  </div>
+
+  <form class="card mt-3" [formGroup]="form" (ngSubmit)="save()">
+    <div class="card-body">
+      <div class="mb-3">
+        <label class="form-label">{{ 'adminProfile.email' | translate }}</label>
+        <input class="form-control" formControlName="email" />
+        <div class="text-danger mt-1" *ngIf="form.controls.email.touched && form.controls.email.invalid">
+          {{ 'adminProfile.invalidEmail' | translate }}
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">{{ 'adminProfile.nom' | translate }}</label>
+        <input class="form-control" formControlName="nom" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">{{ 'adminProfile.prenom' | translate }}</label>
+        <input class="form-control" formControlName="prenom" />
+      </div>
+
+      <button class="btn btn-success" type="submit">
+        {{ 'adminProfile.save' | translate }}
+      </button>
+
+      <button class="btn btn-secondary ms-2" type="button" (click)="cancel()">
+        {{ 'adminProfile.cancel' | translate }}
+      </button>
+    </div>
+  </form>
+</div>

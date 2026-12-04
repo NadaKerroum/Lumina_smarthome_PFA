@@ -1,3 +1,10 @@
 node_modules/
 venv/
 *.zip
+
+node_modules/
+dist/
+.angular/
+*.wav
+*.rar
+*.zip

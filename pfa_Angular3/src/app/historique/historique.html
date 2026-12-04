@@ -1,0 +1,43 @@
+<div class="page">
+  <h2>{{ 'PAYMENT_HISTORY.TITLE' | translate }}</h2>
+
+  <div *ngIf="loading" class="loading">{{ 'PAYMENT_HISTORY.LOADING' | translate }}</div>
+
+  <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+
+  <div class="table-wrapper" *ngIf="!loading && paiements.length > 0">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{{ 'PAYMENT_HISTORY.AMOUNT' | translate }}</th>
+          <th>{{ 'PAYMENT_HISTORY.DATE' | translate }}</th>
+          <th>{{ 'PAYMENT_HISTORY.STATUS' | translate }}</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let p of paiements">
+          <td>{{ p.montant }}</td>
+
+          <td class="date-cell">
+            <span>📅</span>
+            <span>{{ p.datePaiement | date:'dd/MM/yyyy HH:mm' }}</span>
+          </td>
+
+          <td>
+            <span
+              class="status"
+              [ngClass]="p.abonnementId != null ? 'abonnement' : 'paiement'"
+            >
+              {{ p.abonnementId != null ? ('PAYMENT_HISTORY.SUBSCRIPTION' | translate) : ('PAYMENT_HISTORY.PAYMENT' | translate) }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!loading && paiements.length === 0 && !errorMsg" class="empty">
+    {{ 'PAYMENT_HISTORY.EMPTY' | translate }}
+  </div>
+</div>

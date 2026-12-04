@@ -1,0 +1,146 @@
+<div class="form-wrapper">
+  <!-- HERO -->
+  <div class="form-hero">
+  <div class="eq-badge">
+    <span class="eq-icon-big">{{ getIcon() }}</span>
+
+    <div class="eq-info">
+      <h1 class="eq-name">{{ nomEquipement }}</h1>
+
+      <p class="eq-type">
+       {{ typeEquipement }}
+      </p>
+    </div>
+
+    <div class="eq-clock">
+      <span class="clock-time">{{ currentTime }}</span>
+      <span class="clock-date">{{ currentDate }}</span>
+    </div>
+  </div>
+</div>
+
+  <!-- TABS -->
+  <div class="tabs-bar">
+    <button class="tab-btn" [class.active]="activeTab === 'regle'" (click)="activeTab = 'regle'">
+      {{ 'REGLE.TAB' | translate }}
+      <span class="tab-count" *ngIf="regles.length > 0">{{ regles.length }}</span>
+    </button>
+    <button class="tab-btn" [class.active]="activeTab === 'condition'" (click)="activeTab = 'condition'">
+      {{ 'CONDITION.TAB' | translate }}
+      <span class="tab-count" *ngIf="historique.length > 0">{{ historique.length }}</span>
+    </button>
+  </div>
+
+  <!-- TAB RÈGLES -->
+  <div class="tab-content" *ngIf="activeTab === 'regle'">
+    <div class="two-cols">
+      <!-- FORM -->
+      <div class="form-card">
+        <h2 class="card-title">{{ 'REGLE.TITLE' | translate }}</h2>
+        <div class="field-group">
+          <div class="chaque-jour-row">
+            <div>
+              <span class="field-label" style="margin-bottom:0">🔁 {{ 'REGLE.REPEAT' | translate }}</span>
+              <p class="field-hint" style="margin-top:4px">{{ (chaqueJour ? 'REGLE.REPEAT_ON' : 'REGLE.REPEAT_OFF') | translate }}</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" [(ngModel)]="chaqueJour" (change)="onChaqueJourChange()">
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field-group" *ngIf="!chaqueJour">
+          <label class="field-label">{{ 'REGLE.DATE' | translate }}</label>
+          <input type="date" class="field-input" [(ngModel)]="dateRegle">
+        </div>
+
+        <div class="time-row">
+          <div class="field-group flex-1">
+            <label class="field-label">{{ 'REGLE.HOUR_START' | translate }}</label>
+            <input type="time" class="field-input" [(ngModel)]="heureDebut">
+          </div>
+          <span class="time-sep">→</span>
+          <div class="field-group flex-1">
+            <label class="field-label">{{ 'REGLE.HOUR_END' | translate }}</label>
+            <input type="time" class="field-input" [(ngModel)]="heureFin">
+          </div>
+        </div>
+
+        <div class="preview-box">
+          <p class="preview-label">{{ 'REGLE.PREVIEW' | translate }}</p>
+          <p class="preview-text">
+            <span *ngIf="chaqueJour">📅 {{ 'REGLE.PREVIEW_DAILY' | translate }}</span>
+            <span *ngIf="!chaqueJour">📅 {{ dateRegle }}</span>
+            &nbsp;|&nbsp; 🟢 {{ heureDebut }} → 🔴 {{ heureFin }}
+          </p>
+        </div>
+
+        <div class="alert-success" *ngIf="successRegle">{{ successRegle }}</div>
+        <div class="alert-error" *ngIf="errorRegle">❌ {{ errorRegle }}</div>
+
+        <button class="btn-submit btn-violet" (click)="submitRegle()" [disabled]="loadingRegle">
+          {{ (loadingRegle ? 'REGLE.CREATING' : 'REGLE.CREATE') | translate }}
+        </button>
+      </div>
+
+      <!-- LIST -->
+      <div class="form-card">
+        <h2 class="card-title">{{ 'REGLE.LIST_TITLE' | translate }}</h2>
+        <div class="loading-state" *ngIf="loadingRegles"><div class="spinner-sm"></div> {{ 'REGLE.LOADING' | translate }}</div>
+        <div class="empty-state" *ngIf="!loadingRegles && regles.length === 0"><span>📭</span><p>{{ 'REGLE.EMPTY' | translate }}</p></div>
+        <div class="list-scroll" *ngIf="!loadingRegles && regles.length > 0">
+          <div class="list-item" *ngFor="let r of regles">
+            <div class="item-left">
+              <span class="item-date-big">{{ r.chaqueJour ? ('REGLE.EACH_DAY' | translate) : formatDateShort(r.dateRegle) }}</span>
+              <div class="regle-hours">
+                <span class="h-start">🟢 {{ r.heureDebut }}</span><span class="h-sep">→</span><span class="h-end">🔴 {{ r.heureFin }}</span>
+              </div>
+            </div>
+            <button class="btn-delete" (click)="deleteRegle(r.idRegle)">🗑️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB CONDITIONS -->
+  <div class="tab-content" *ngIf="activeTab === 'condition'">
+    <div class="two-cols">
+      <!-- FORM -->
+      <div class="form-card">
+        <h2 class="card-title">{{ 'CONDITION.TITLE' | translate }}</h2>
+        <div class="field-group">
+          <label class="field-label">{{ 'CONDITION.STATE_LABEL' | translate }}</label>
+          <div class="toggle-group">
+            <button class="toggle-btn" [class.active-on]="valeurOnOff === 'ON'" (click)="valeurOnOff = 'ON'">💡 ON</button>
+            <button class="toggle-btn" [class.active-off]="valeurOnOff === 'OFF'" (click)="valeurOnOff = 'OFF'">🌑 OFF</button>
+          </div>
+          <p class="field-hint">{{ 'CONDITION.HINT' | translate }}</p>
+        </div>
+
+        <div class="alert-success" *ngIf="successCondition">{{ successCondition }}</div>
+        <div class="alert-error" *ngIf="errorCondition">❌ {{ errorCondition }}</div>
+
+        <button class="btn-submit btn-indigo" (click)="submitCondition()" [disabled]="loadingCondition">
+          {{ (loadingCondition ? 'CONDITION.SUBMITTING' : 'CONDITION.SUBMIT') | translate }}
+        </button>
+      </div>
+
+      <!-- HISTORY -->
+      <div class="form-card">
+        <h2 class="card-title">{{ 'CONDITION.HISTORY_TITLE' | translate }}</h2>
+        <div class="loading-state" *ngIf="loadingHistorique"><div class="spinner-sm"></div> {{ 'CONDITION.LOADING' | translate }}</div>
+        <div class="list-scroll" *ngIf="!loadingHistorique && historique.length > 0">
+          <div class="list-item" *ngFor="let c of historique">
+            <div class="item-left">
+              <span class="item-valeur" [class.val-on]="c.valeur === 'ON'">{{ c.valeur === 'ON' ? '💡 ON' : '🌑 OFF' }}</span>
+              <span class="item-date">{{ formatDate(c.dateHeure) }}</span>
+            </div>
+            <button class="btn-delete" (click)="deleteCondition(c.id)">🗑️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

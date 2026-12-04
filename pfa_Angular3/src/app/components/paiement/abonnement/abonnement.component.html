@@ -1,0 +1,26 @@
+<div class="payment-wrapper">
+  <div class="payment-card">
+
+    <h2 class="title">{{ 'SUBSCRIPTION.TITLE' | translate }}</h2>
+    <p class="subtitle">{{ 'SUBSCRIPTION.SUBTITLE' | translate }}</p>
+
+    <form [formGroup]="abonnementForm" (ngSubmit)="creerAbonnement()">
+
+      <div class="form-group">
+        <label>{{ 'SUBSCRIPTION.EMAIL' | translate }}</label>
+        <input type="email" formControlName="email" [placeholder]="'SUBSCRIPTION.EMAIL_PLACEHOLDER' | translate">
+      </div>
+
+      <div class="form-group">
+        <label>{{ 'SUBSCRIPTION.CARD' | translate }}</label>
+        <div id="card-element" class="card-input"></div>
+      </div>
+
+      <button class="pay-button" type="submit" [disabled]="abonnementForm.invalid">
+        {{ 'SUBSCRIPTION.CREATE' | translate }}
+      </button>
+
+    </form>
+    
+  </div>
+</div>
