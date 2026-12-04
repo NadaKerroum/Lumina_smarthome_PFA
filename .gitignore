@@ -1,3 +1,13 @@
 node_modules/
 venv/
 *.zip
+
+bin/
+obj/
+.vs/
+*.user
+pfa__.net/appsettings.json
+pfa__.net/appsettings.Development.json
+
+pfa__.net/vosk-model-small-fr-0.22/
+*.wav
