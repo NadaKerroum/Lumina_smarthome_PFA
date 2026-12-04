@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+scikit-learn
+pandas
+numpy
+openpyxl
+websockets
+python-multipart
+geocoder
+astral
+pytest
+httpx

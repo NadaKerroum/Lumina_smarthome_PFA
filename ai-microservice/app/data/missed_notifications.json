@@ -1,0 +1,11 @@
+{
+  "1": [],
+  "20": [],
+  "test-user": [
+    {
+      "id": 1,
+      "equipment": "Lumiere",
+      "message": "Voulez-vous allumer la lumière ?"
+    }
+  ]
+}
